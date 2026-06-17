@@ -50,6 +50,7 @@ export async function saveApp(formData: FormData) {
   const appStore = formData.get("appStore") as string;
   const screenshotsRaw = formData.get("screenshots") as string;
   const featuresRaw = formData.get("features") as string;
+  const pinned = formData.get("pinned") === "on";
 
   // Process file uploads
   const iconFile = formData.get("iconFile") as File | null;
@@ -87,6 +88,7 @@ export async function saveApp(formData: FormData) {
       appStore: appStore || null,
       screenshots: JSON.stringify(screenshots),
       features: JSON.stringify(features),
+      pinned,
     },
     create: {
       id,
@@ -99,6 +101,7 @@ export async function saveApp(formData: FormData) {
       appStore: appStore || null,
       screenshots: JSON.stringify(screenshots),
       features: JSON.stringify(features),
+      pinned,
     }
   });
 

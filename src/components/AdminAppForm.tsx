@@ -59,6 +59,11 @@ export default function AdminAppForm({ app, isNew }: { app: App | null, isNew: b
         <input name="id" defaultValue={app?.id || ""} required style={{ padding: '0.75rem', borderRadius: '0.5rem', background: 'transparent', border: '1px solid var(--card-border)', color: 'var(--text-primary)' }} />
       </div>
 
+      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+        <input type="checkbox" name="pinned" defaultChecked={app?.pinned || false} id="pinned" style={{ width: '1.2rem', height: '1.2rem', cursor: 'pointer' }} />
+        <label htmlFor="pinned" style={{ cursor: 'pointer', fontWeight: 500, color: 'var(--text-primary)' }}>Pin this app to the Homepage Featured section</label>
+      </div>
+
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
         <label>Title</label>
         <input name="title" defaultValue={app?.title || ""} required style={{ padding: '0.75rem', borderRadius: '0.5rem', background: 'transparent', border: '1px solid var(--card-border)', color: 'var(--text-primary)' }} />

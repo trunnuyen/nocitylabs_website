@@ -3,7 +3,7 @@ import AppCard from '@/components/AppCard';
 import { prisma } from '@/lib/db';
 
 export default async function Home() {
-  const featuredApp = await prisma.app.findFirst();
+  const featuredApps = await prisma.app.findMany({ where: { pinned: true } });
 
   return (
     <div className="container">
@@ -27,14 +27,17 @@ export default async function Home() {
       <section style={{ padding: '4rem 0' }}>
         <h2>Featured Apps</h2>
         <div className="app-grid">
-          {featuredApp && (
+          {featuredApps.length > 0 ? featuredApps.map(app => (
             <AppCard
-              title={featuredApp.title}
-              description={featuredApp.shortDescription}
-              tag={featuredApp.tag}
-              link={`/apps/${featuredApp.id}`}
-              icon={featuredApp.icon}
+              key={app.id}
+              title={app.title}
+              description={app.shortDescription}
+              tag={app.tag}
+              link={`/apps/${app.id}`}
+              icon={app.icon}
             />
+          )) : (
+            <p style={{ color: 'var(--text-secondary)' }}>No featured apps yet. Go to the Admin dashboard to pin some!</p>
           )}
         </div>
       </section>
