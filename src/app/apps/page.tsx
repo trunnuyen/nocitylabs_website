@@ -16,7 +16,7 @@ export default async function AppsPage() {
     <div className="container">
       <div style={{ paddingTop: '4rem', paddingBottom: '2rem' }}>
         <h1 style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>Published Apps</h1>
-        <p>A comprehensive list of all the applications I've built and released.</p>
+        <p>A comprehensive list of all the applications we've built and released.</p>
       </div>
 
       <div className="app-grid">
